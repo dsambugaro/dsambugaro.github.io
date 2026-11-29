@@ -316,6 +316,44 @@ export function startGraph({ canvas, root, text, specials, onDragEnd }: Options)
     for (let i = firstSpecial; i < nodes.length; i++)
       for (const [j] of nearest(i, i === firstSpecial ? 4 : 2, Infinity)) link(i, j);
 
+    // Nearest-neighbour edges can leave islands that nothing joins to the rest.
+    // Grow the part reached from the portrait and bridge the closest island to it
+    // each time (regular nodes only), until every node is reached. A bridge
+    // that skips a depth plane counts as longer, so bridges respect depth when they can.
+    const reached = nodes.map(() => false);
+    const spread = (from: number) => {
+      const stack = [from];
+      reached[from] = true;
+      while (stack.length) {
+        for (const v of adjacency[stack.pop()!]) {
+          if (reached[v]) continue;
+          reached[v] = true;
+          stack.push(v);
+        }
+      }
+    };
+    spread(firstSpecial);
+    for (;;) {
+      let best: [number, number] | null = null;
+      let bestD = Infinity;
+      for (let a = 0; a < firstSpecial; a++) {
+        if (!reached[a]) continue;
+        for (let b = 0; b < firstSpecial; b++) {
+          if (reached[b]) continue;
+          const d =
+            Math.hypot(nodes[a].ax - nodes[b].ax, nodes[a].ay - nodes[b].ay) *
+            (Math.abs(nodes[a].z - nodes[b].z) > 1 ? 1.6 : 1);
+          if (d < bestD) {
+            bestD = d;
+            best = [a, b];
+          }
+        }
+      }
+      if (!best) break;
+      link(best[0], best[1]);
+      spread(best[1]);
+    }
+
     // Paths to the links: shortest (by length) through the ordinary edges, so they
     // look like the rest of the graph. Used only for the hover highlight.
     const portrait = firstSpecial;
