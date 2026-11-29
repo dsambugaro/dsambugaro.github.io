@@ -2,7 +2,7 @@
 // Inline SVG icons. 24px grid, 1.5 stroke, drawn to match the grotesk's weight.
 interface Props {
   name:
-    | 'mail' | 'github' | 'linkedin' | 'download' | 'arrow-up-right' | 'sun' | 'moon'
+    | 'mail' | 'github' | 'linkedin' | 'file' | 'arrow-up-right' | 'sun' | 'moon'
     | 'database' | 'server' | 'ai' | 'events' | 'cluster' | 'chip' | 'api' | 'cloud';
 }
 const { name } = Astro.props;
@@ -28,7 +28,7 @@ const { name } = Astro.props;
       </>
     )
   }
-  {name === 'download' && <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />}
+  {name === 'file' && <path d="M14 3H5.5v18h13V7.5zM14 3v4.5h4.5M9 13h6M9 17h6" />}
   {name === 'arrow-up-right' && <path d="M8 16L16 8M9 8h7v7" />}
   {
     name === 'sun' && (

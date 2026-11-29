@@ -17,7 +17,7 @@ const [introBefore, introAfter] = first.split('{years}');
 const links = [
   { name: 'LinkedIn', handle: '/in/dsambugaro', href: person.linkedin, icon: 'linkedin' as const, pos: 'li' },
   { name: 'GitHub', handle: '@dsambugaro', href: person.github, icon: 'github' as const, pos: 'gh' },
-  { ...t.cv, icon: 'download' as const, pos: 'cv', rel: 'noopener' },
+  { ...t.cv, icon: 'file' as const, pos: 'cv', rel: 'noopener' },
 ];
 const areas = Object.entries(t.areas) as [keyof typeof t.areas, string][];
 ---
