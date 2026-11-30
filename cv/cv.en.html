@@ -84,6 +84,7 @@
   .stat { background: #fff; border: 1px solid var(--line); border-left: 2.5px solid var(--lime-tone); padding: 1.3mm 2.4mm; border-radius: 2px; }
   .stat:nth-child(2) { border-left-color: var(--cyan-tone); }
   .stat:nth-child(3) { border-left-color: var(--magenta-tone); }
+  .stat:nth-child(4) { border-left-color: var(--lime-tone); }
   .stat .n { font-size: 12pt; font-weight: 600; letter-spacing: -0.3px; line-height: 1.1; }
   .stat .l { font-size: 7.9pt; color: var(--muted); line-height: 1.3; }
 
@@ -105,6 +106,21 @@
   .bar { height: 1.3mm; background: #e1e4e7; margin-top: 1mm; }
   .bar i { display: block; height: 100%; background: var(--lime-tone); }
   .lang p { font-size: 7.8pt; color: var(--muted); margin-top: .8mm; line-height: 1.3; }
+
+  .page + .page { break-before: page; }
+  .p2 { grid-template-rows: auto 1fr; }
+  .runner { grid-column: 1 / -1; position: relative; display: flex; justify-content: space-between; align-items: baseline;
+    padding: 6mm 12mm 3mm; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 7.6pt; color: var(--muted); }
+  .runner::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 2.2mm;
+    background: linear-gradient(90deg, var(--lime-tone) 0 55%, var(--cyan-tone) 55% 80%, var(--magenta-tone) 80%); }
+  .runner b { font-family: var(--sans); font-size: 9.5pt; font-weight: 600; color: var(--ink); }
+  .job.cont::after { display: none; }
+  .job.cont::before { top: 0; }
+  .proj { margin-top: 2.8mm; }
+  .job.cont .proj:first-child { margin-top: 0; }
+  .proj h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; font-size: 9.4pt; font-weight: 600;
+    color: var(--ink); margin-bottom: 1.1mm; }
+  .proj h3 small { font-family: var(--mono); font-size: 7pt; font-weight: 400; color: var(--muted); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -150,19 +166,18 @@
     <section>
       <h2><svg class="i"><use href="#user"/></svg>Summary</h2>
       <p class="summary">
-        Backend software engineer with 7+ years of experience. In 5+ years at <b>Tractian</b> I grew from <b>junior</b>
-        to <b>senior</b> while the company went from ~30 to more than 500 people and engineering from 5 to over 100.
-        Going through that taught me what changes when a product and its team grow at the same time: architectures have
-        to evolve, systems get more complex, reliability gets harder to keep and shared technical standards start to
-        matter. My work has been building solutions a fast-growing business can rely on: <b>distributed, event-driven
-        microservices</b> in <b>Go</b> and <b>TypeScript</b>, with <b>Kafka</b>, <b>PostgreSQL</b> and <b>Docker</b>, shaped by <b>DDD</b> and <b>Clean Architecture</b>. I also build with AI coding agents, using
-        <i>spec-driven development</i> and <i>harness engineering</i>.
+        I am a backend software engineer with more than 7 years of experience. At <b>Tractian</b>, I started as a
+        <b>junior</b> engineer and became <b>senior</b> in a little more than 5 years. In the same period, the company grew from
+        ~30 to more than 800 people, and engineering grew from 5 to more than 200. This growth taught me what changes when a
+        product and its team grow at the same time. Architectures must evolve, and complexity increases. Reliability gets
+        harder to keep, and shared technical standards become essential. My work is to build reliable solutions for a
+        fast-growing business. I build <b>distributed, event-driven microservices</b> in <b>Go</b> and <b>TypeScript</b>, with
+        <b>Kafka</b>, <b>PostgreSQL</b> and <b>Docker</b>, and I apply <b>DDD</b> and <b>Clean Architecture</b>.
       </p>
     </section>
 
     <section>
-      <h2><svg class="i"><use href="#briefcase"/></svg>Experience</h2>
-
+      <h2><svg class="i"><use href="#briefcase"/></svg>Relevant experience</h2>
       <div class="job">
         <div class="job-head">
           <div class="co">Tractian</div>
@@ -170,54 +185,29 @@
         </div>
         <div class="title">Backend Software Engineer <span style="color:var(--muted);font-weight:400">· junior → senior</span></div>
         <div class="ctx">Physical AI for industry: asset monitoring sensors and a maintenance platform</div>
-        <ul class="bullets" style="margin-top:1.6mm">
-          <li><b>Inventory and Purchasing module (Supply):</b> led backend development of the module that manages items,
-            batches, storage locations, the stock movement ledger (receipts, withdrawals, adjustments), transfers, reservations,
-            suppliers, purchase requisitions (PR) and purchase orders (PO), integrated with work orders, assets and maintenance plans.</li>
-          <li>Main API in <b>TypeScript</b> on <b>PostgreSQL</b>, serving <b>REST</b> and <b>GraphQL</b>, with service-to-service
-            communication over <b>gRPC</b>. A <b>Go</b> service <b>forecasts future stock levels</b> from reservations, PRs and
-            POs, and the module sends low-stock and batch-expiry notifications.</li>
-          <li><b>Event-driven architecture with Kafka:</b> one topic per entity, events published through a
-            <b>transactional outbox</b> and consumers with <b>idempotency, retries and DLQs</b>. The events feed customers'
-            custom integrations and the audit log.</li>
-          <li><b>Legacy migration:</b> led the rewrite of services and APIs from TypeScript to <b>Go</b> and the data migration
-            from <b>MongoDB to PostgreSQL</b>, refactoring the domains for better maintainability and performance.</li>
-          <li><b>Custom permissions:</b> built from scratch the backend for per-user and per-role access control, with
-            <b>field-level permissions</b> (Node.js, TypeScript, MongoDB).</li>
-          <li><b>Quality and operations:</b> unit, integration (<b>Testcontainers</b> for PostgreSQL migrations and queries)
-            and E2E tests, CI/CD pipelines on <b>GitHub Actions</b>, and traces, metrics and alerts in <b>Datadog</b>.</li>
-        </ul>
-      </div>
 
-      <div class="job past">
-        <div class="job-head">
-          <div class="co">Produtec</div>
-          <div class="dates">Mar 2021 – Jun 2021</div>
+        <div class="proj">
+          <h3>Inventory and Purchasing module<small>TypeScript · Go · PostgreSQL · gRPC</small></h3>
+          <ul class="bullets">
+            <li>I led the backend of the module in a team of <b>4 engineers</b>. The first version reached production with real customers in <b>less than 1 year</b>.</li>
+            <li>Today, <b>more than 500 companies</b> use the module. These companies have from dozens to <b>hundreds of thousands</b> of items and stock locations.</li>
+            <li>The module helped Tractian close deals, including the deal with a <b>large offshore operator</b>.</li>
+            <li>The module manages items, batches, stock locations, stock movements (receipt, withdrawal and adjustment), transfers and reservations. It also manages suppliers, purchase requisitions (PR) and purchase orders (PO).</li>
+            <li>The module connects to work orders, assets and maintenance plans. It also sends alerts for low stock and for batch expiry.</li>
+            <li>The main API uses <b>TypeScript</b> and <b>PostgreSQL</b> and serves use cases over <b>REST</b> and <b>GraphQL</b>. The services communicate over <b>gRPC</b>.</li>
+            <li>A <b>Go</b> service calculates the <b>future stock balance</b> from reservations, PRs and POs.</li>
+          </ul>
         </div>
-        <div class="title">Fullstack Engineer <span style="color:var(--muted);font-weight:400">· junior</span></div>
-        <ul class="bullets" style="margin-top:1.4mm">
-          <li>Built an ERP and a sales force system with <b>Java</b> and <b>React</b>.</li>
-        </ul>
-      </div>
-
-      <div class="job past">
-        <div class="job-head">
-          <div class="co">Relevant Solutions</div>
-          <div class="dates">Apr 2019 – Feb 2021</div>
+        <div class="proj">
+          <h3>Events with Kafka<small>Kafka · outbox · DLQ</small></h3>
+          <ul class="bullets">
+            <li>Each entity of the module has one topic. Actions such as create, edit, delete, withdraw, adjust and reserve publish events to the topic of the entity.</li>
+            <li>The producers use the <b>transactional outbox</b> pattern. With the outbox, an event is published only when the database transaction commits.</li>
+            <li>The consumers are <b>idempotent</b>: a duplicate message does not run the same action twice.</li>
+            <li>Events that fail go to a <b>DLQ</b>. From the DLQ, the events are reprocessed and raise alerts based on volume.</li>
+            <li>The events feed the audit log and the integrations service, which connects the platform to the ERPs of the customers.</li>
+          </ul>
         </div>
-        <div class="title">Fullstack Engineer <span style="color:var(--muted);font-weight:400">· intern → junior</span></div>
-        <div class="ctx">Software and building IoT startup</div>
-        <ul class="bullets" style="margin-top:1.4mm">
-          <li>Condominium management system with <b>Java</b> and <b>React</b>.</li>
-          <li>Microcontroller firmware for building entrance kiosks, and design of a printed circuit board (PCB).</li>
-        </ul>
-      </div>
-    </section>
-    <section>
-      <h2><svg class="i"><use href="#cap"/></svg>Education</h2>
-      <div class="edu-main">
-        <div><b>B.Sc. in Computer Science</b><small>UTFPR, Brazil</small></div>
-        <div><b>Electrical Technician</b><small>SENAI Campo Mourão</small></div>
       </div>
     </section>
   </main>
@@ -226,10 +216,20 @@
     <section>
       <h2><svg class="i"><use href="#chart"/></svg>Highlights</h2>
       <div class="stats">
-        <div class="stat"><div class="n">7+ years</div><div class="l">building software, always focused on backend</div></div>
-        <div class="stat"><div class="n">Junior → Senior</div><div class="l">5+ years of career growth at Tractian</div></div>
+        <div class="stat"><div class="n">up to 80%</div><div class="l">performance gain in SQL queries, with a lower database cost</div></div>
+        <div class="stat"><div class="n">5 promotions</div><div class="l">from junior to senior, with a performance bonus every year</div></div>
+        <div class="stat"><div class="n">Technical reference</div><div class="l">in architecture and technology discussions and decisions. I also spread context about the product across teams</div></div>
       </div>
     </section>
+
+
+
+
+
+
+
+
+
 
     <section>
       <h2><svg class="i"><use href="#code"/></svg>Skills</h2>
@@ -262,6 +262,90 @@
         <div class="chips"><span class="chip">AI coding agents</span><span class="chip">Spec-driven dev</span><span class="chip k">Harness engineering</span></div>
       </div>
     </section>
+  </aside>
+</div>
+
+<div class="page p2">
+  <div class="runner"><b>Danilo Sambugaro</b><span>Résumé · 2/2</span></div>
+  <main>
+    <section>
+      <div class="job cont">
+        <div class="proj">
+          <h3>Per-user and per-role permissions<small>Node.js · TypeScript · MongoDB</small></h3>
+          <ul class="bullets">
+            <li>I built the backend of access control from scratch. Access control sets what each user and each role can do, down to the <b>field level</b>.</li>
+            <li>With this feature, Tractian started to serve its <b>first enterprise customers</b>.</li>
+            <li>All customers use default permission profiles. Enterprise customers can also create and edit <b>custom permissions</b>.</li>
+            <li>I created the <b>TypeScript library</b> that applies the permissions in the TypeScript services.</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <h3>Maintenance module (CMMS)</h3>
+          <ul class="bullets">
+            <li>I helped build the backend of the maintenance module.</li>
+            <li>In the first version, I implemented <b>work orders</b>, <b>requests</b>, <b>metrics</b> and <b>maintenance plans</b>.</li>
+            <li>The plans create preventive work orders from a calendar or from metric readings.</li>
+            <li>After the first version, I stayed on the module and delivered improvements and new features.</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <h3>Migration to Go and PostgreSQL<small>Go · gRPC · REST · PostgreSQL</small></h3>
+          <ul class="bullets">
+            <li>I worked on the migration of legacy code from <b>TypeScript to Go</b> and of data from <b>MongoDB to PostgreSQL</b>.</li>
+            <li>In the latest phase, <b>6 microservices</b> become one Go monolith. I designed the new gRPC and REST interfaces. When I left, 3 of the 6 services were migrated.</li>
+            <li>In Go, the services use <b>less memory</b> and are <b>more stable</b>.</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <h3>Database optimization<small>PostgreSQL · SQL</small></h3>
+          <ul class="bullets">
+            <li>I found and fixed malformed SQL queries and malformed or unneeded indexes.</li>
+            <li>The performance gain reached <b>80%</b>, depending on the query.</li>
+            <li>Before the fix, the PostgreSQL instance was oversized to handle high CPU use. After the fix, the instance became smaller and the <b>infrastructure cost decreased</b>.</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <h3>Quality, standards and people<small>Testcontainers · GitHub Actions · Datadog</small></h3>
+          <ul class="bullets">
+            <li>I always write <b>unit and integration tests</b>. I use <b>Testcontainers</b> to test PostgreSQL migrations and queries. When the context needs them, I also write E2E tests.</li>
+            <li>I track quality metrics for tests and code. The goal is to keep tests useful and code clean.</li>
+            <li>I set up CI/CD pipelines on <b>GitHub Actions</b> and traces, metrics and alerts in <b>Datadog</b>. I was part of the on-call rotation.</li>
+            <li>I created the <b>repository template</b> for Node.js and TypeScript services. The backend used this template until Go became the main language.</li>
+            <li>I guided <b>2 new engineers</b> when they joined the team of the Inventory and Purchasing module, with frequent 1:1 meetings and feedback.</li>
+            <li>I was a <b>technical reference</b> on the team and took part in discussions and decisions on architecture and technologies.</li>
+            <li>I joined Tractian in its first years and built <b>broad context on the product</b>. I <b>spread context about the product</b> across teams: people asked me for answers and opinions on almost every part of the product, mainly the CMMS.</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <h3>Development with AI agents<small>spec-driven · harness engineering</small></h3>
+          <ul class="bullets">
+            <li>I build software with AI coding agents.</li>
+            <li>With <b>spec-driven development</b>, I write clear specifications for the agents.</li>
+            <li>With <b>harness engineering</b>, I prepare the context, the tools and the automated checks that keep the output correct.</li>
+            <li>With this process, I deliver in about <b>1&nbsp;day</b> the work that took about <b>1&nbsp;week</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside>
+    <section>
+      <h2><svg class="i"><use href="#cap"/></svg>Education</h2>
+      <div class="edu">
+        <div><b>B.Sc. in Computer Science</b><small>UTFPR, Brazil</small></div>
+        <div><b>Courses</b><small>Clean Code and Clean Architecture · AI for Devs (Branas)</small></div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
 
 
     <section>

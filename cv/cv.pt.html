@@ -84,6 +84,7 @@
   .stat { background: #fff; border: 1px solid var(--line); border-left: 2.5px solid var(--lime-tone); padding: 1.3mm 2.4mm; border-radius: 2px; }
   .stat:nth-child(2) { border-left-color: var(--cyan-tone); }
   .stat:nth-child(3) { border-left-color: var(--magenta-tone); }
+  .stat:nth-child(4) { border-left-color: var(--lime-tone); }
   .stat .n { font-size: 12pt; font-weight: 600; letter-spacing: -0.3px; line-height: 1.1; }
   .stat .l { font-size: 7.9pt; color: var(--muted); line-height: 1.3; }
 
@@ -105,6 +106,21 @@
   .bar { height: 1.3mm; background: #e1e4e7; margin-top: 1mm; }
   .bar i { display: block; height: 100%; background: var(--lime-tone); }
   .lang p { font-size: 7.8pt; color: var(--muted); margin-top: .8mm; line-height: 1.3; }
+
+  .page + .page { break-before: page; }
+  .p2 { grid-template-rows: auto 1fr; }
+  .runner { grid-column: 1 / -1; position: relative; display: flex; justify-content: space-between; align-items: baseline;
+    padding: 6mm 12mm 3mm; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 7.6pt; color: var(--muted); }
+  .runner::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 2.2mm;
+    background: linear-gradient(90deg, var(--lime-tone) 0 55%, var(--cyan-tone) 55% 80%, var(--magenta-tone) 80%); }
+  .runner b { font-family: var(--sans); font-size: 9.5pt; font-weight: 600; color: var(--ink); }
+  .job.cont::after { display: none; }
+  .job.cont::before { top: 0; }
+  .proj { margin-top: 2.8mm; }
+  .job.cont .proj:first-child { margin-top: 0; }
+  .proj h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; font-size: 9.4pt; font-weight: 600;
+    color: var(--ink); margin-bottom: 1.1mm; }
+  .proj h3 small { font-family: var(--mono); font-size: 7pt; font-weight: 400; color: var(--muted); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -150,20 +166,18 @@
     <section>
       <h2><svg class="i"><use href="#user"/></svg>Resumo</h2>
       <p class="summary">
-        Engenheiro de software backend com mais de 7 anos de experiência. Nos 5+ anos na <b>Tractian</b>, entrei como
-        <b>júnior</b> e cresci até <b>sênior</b> enquanto a empresa passava de ~30 para mais de 500 pessoas e a engenharia
-        de 5 para mais de 100. Vivi na prática o que muda quando produto e time crescem juntos: a arquitetura precisa
-        evoluir, a complexidade aumenta, manter a confiabilidade fica mais difícil e padrões técnicos compartilhados passam
-        a importar. Meu trabalho tem sido construir soluções em que um negócio em crescimento acelerado pode confiar:
-        <b>microsserviços distribuídos e orientados a eventos</b> em <b>Go</b> e <b>TypeScript</b>, com <b>Kafka</b>,
-        <b>PostgreSQL</b> e <b>Docker</b>, guiados por <b>DDD</b> e <b>Clean Architecture</b>. Também
-        desenvolvo com agentes de IA usando <i>spec-driven development</i> e <i>harness engineering</i>.
+        Sou engenheiro de software backend e tenho mais de 7 anos de experiência. Na <b>Tractian</b>, entrei como
+        <b>júnior</b> e cheguei a <b>sênior</b> em pouco mais de 5 anos. No mesmo período, a empresa cresceu de ~30 para mais de
+        800 pessoas, e a engenharia cresceu de 5 para mais de 200. Com esse crescimento, aprendi o que muda quando produto e
+        time crescem juntos. A arquitetura precisa evoluir, e a complexidade aumenta. A confiabilidade fica mais difícil de
+        manter, e padrões técnicos compartilhados ficam essenciais. Meu trabalho é construir soluções confiáveis para um
+        negócio em crescimento acelerado. Construo <b>microsserviços distribuídos e orientados a eventos</b> em <b>Go</b> e
+        <b>TypeScript</b>, com <b>Kafka</b>, <b>PostgreSQL</b> e <b>Docker</b>, e aplico <b>DDD</b> e <b>Clean Architecture</b>.
       </p>
     </section>
 
     <section>
-      <h2><svg class="i"><use href="#briefcase"/></svg>Experiência</h2>
-
+      <h2><svg class="i"><use href="#briefcase"/></svg>Experiência relevante</h2>
       <div class="job">
         <div class="job-head">
           <div class="co">Tractian</div>
@@ -171,54 +185,29 @@
         </div>
         <div class="title">Engenheiro de Software Backend <span style="color:var(--muted);font-weight:400">· júnior → sênior</span></div>
         <div class="ctx">IA física para a indústria: sensores de monitoramento de ativos e plataforma de gestão</div>
-        <ul class="bullets" style="margin-top:1.6mm">
-          <li><b>Módulo de Estoque e Compras (Supply):</b> liderei o desenvolvimento backend do módulo que gerencia itens,
-            lotes, locais de estoque, extrato de movimentações (entrada, retirada, ajuste), transferências, reservas,
-            fornecedores, requisições (PR) e pedidos de compra (PO), integrado a ordens de serviço, ativos e planos de manutenção.</li>
-          <li>API principal em <b>TypeScript</b> com <b>PostgreSQL</b>, expondo <b>REST</b> e <b>GraphQL</b>, com comunicação
-            entre serviços via <b>gRPC</b>. Serviço de <b>previsão de saldo futuro</b> em <b>Go</b> a partir de reservas, PRs e
-            POs, e notificações de estoque baixo e vencimento de lotes.</li>
-          <li><b>Arquitetura orientada a eventos com Kafka:</b> um tópico por entidade, com eventos publicados via
-            <b>transactional outbox</b> e consumidores com <b>idempotência, retries e DLQ</b>. Os eventos alimentam as
-            integrações customizadas dos clientes e o log de auditoria.</li>
-          <li><b>Migração de legado:</b> conduzi a reescrita de serviços e APIs de TypeScript para <b>Go</b> e a migração dos
-            dados de <b>MongoDB para PostgreSQL</b>, refatorando os domínios para melhorar a manutenibilidade e a performance.</li>
-          <li><b>Permissionamento customizado:</b> desenvolvi do zero o backend do controle de acesso por usuário e papel, com
-            <b>permissões a nível de campo</b> (Node.js, TypeScript, MongoDB).</li>
-          <li><b>Qualidade e operação:</b> testes unitários, de integração (<b>Testcontainers</b> para migrações e queries
-            PostgreSQL) e E2E, pipelines de CI/CD no <b>GitHub Actions</b>, e traces, métricas e alertas no <b>Datadog</b>.</li>
-        </ul>
-      </div>
 
-      <div class="job past">
-        <div class="job-head">
-          <div class="co">Produtec</div>
-          <div class="dates">mar 2021 – jun 2021</div>
+        <div class="proj">
+          <h3>Módulo de Estoque e Compras<small>TypeScript · Go · PostgreSQL · gRPC</small></h3>
+          <ul class="bullets">
+            <li>Liderei o backend do módulo em um time de <b>4 engenheiros</b>. A primeira versão chegou à produção com clientes reais em <b>menos de 1 ano</b>.</li>
+            <li>Hoje, <b>mais de 500 empresas</b> usam o módulo. Essas empresas têm de dezenas a <b>centenas de milhares</b> de itens e locais de estoque.</li>
+            <li>O módulo ajudou a Tractian a fechar contratos, entre eles o contrato com uma <b>operadora offshore de grande porte</b>.</li>
+            <li>O módulo controla itens, lotes, locais de estoque, movimentações (entrada, retirada e ajuste), transferências e reservas. Também controla fornecedores, requisições de compra (PR) e pedidos de compra (PO).</li>
+            <li>O módulo se integra às ordens de serviço, aos ativos e aos planos de manutenção. Também envia alertas de estoque baixo e de vencimento de lotes.</li>
+            <li>A API principal usa <b>TypeScript</b> e <b>PostgreSQL</b> e atende casos de uso em <b>REST</b> e <b>GraphQL</b>. Os serviços se comunicam por <b>gRPC</b>.</li>
+            <li>Um serviço em <b>Go</b> calcula a <b>previsão de saldo futuro</b> a partir das reservas, das PRs e dos POs.</li>
+          </ul>
         </div>
-        <div class="title">Engenheiro Fullstack <span style="color:var(--muted);font-weight:400">· júnior</span></div>
-        <ul class="bullets" style="margin-top:1.4mm">
-          <li>Desenvolvimento de um ERP e de um sistema de força de vendas com <b>Java</b> e <b>React</b>.</li>
-        </ul>
-      </div>
-
-      <div class="job past">
-        <div class="job-head">
-          <div class="co">Relevant Solutions</div>
-          <div class="dates">abr 2019 – fev 2021</div>
+        <div class="proj">
+          <h3>Eventos com Kafka<small>Kafka · outbox · DLQ</small></h3>
+          <ul class="bullets">
+            <li>Cada entidade do módulo tem um tópico. Ações como criação, edição, exclusão, retirada, ajuste e reserva publicam eventos no tópico da entidade.</li>
+            <li>Os producers usam o padrão <b>transactional outbox</b>. Com o outbox, um evento só é publicado quando a transação no banco é confirmada.</li>
+            <li>Os consumers são <b>idempotentes</b>: uma mensagem duplicada não executa a mesma ação duas vezes.</li>
+            <li>Eventos com erro vão para uma <b>DLQ</b>. Na DLQ, os eventos são reprocessados e geram alertas conforme o volume.</li>
+            <li>Os eventos alimentam o log de auditoria e o serviço de integrações, que conecta a plataforma aos ERPs dos clientes.</li>
+          </ul>
         </div>
-        <div class="title">Engenheiro Fullstack <span style="color:var(--muted);font-weight:400">· estágio → júnior</span></div>
-        <div class="ctx">Startup de software e IoT predial</div>
-        <ul class="bullets" style="margin-top:1.4mm">
-          <li>Sistema de gestão de condomínios com <b>Java</b> e <b>React</b>.</li>
-          <li>Firmware de microcontroladores para totens de portaria e projeto de placa de circuito impresso (PCB).</li>
-        </ul>
-      </div>
-    </section>
-    <section>
-      <h2><svg class="i"><use href="#cap"/></svg>Formação</h2>
-      <div class="edu-main">
-        <div><b>Bacharelado em Ciência da Computação</b><small>UTFPR</small></div>
-        <div><b>Técnico em Eletrotécnica</b><small>SENAI Campo Mourão</small></div>
       </div>
     </section>
   </main>
@@ -227,10 +216,20 @@
     <section>
       <h2><svg class="i"><use href="#chart"/></svg>Destaques</h2>
       <div class="stats">
-        <div class="stat"><div class="n">7+ anos</div><div class="l">de desenvolvimento, sempre com foco em backend</div></div>
-        <div class="stat"><div class="n">Júnior → Sênior</div><div class="l">5+ anos de crescimento de carreira na Tractian</div></div>
+        <div class="stat"><div class="n">até 80%</div><div class="l">de ganho de performance em queries SQL, com redução do custo do banco</div></div>
+        <div class="stat"><div class="n">5 promoções</div><div class="l">de júnior a sênior, com bônus de desempenho em todos os anos</div></div>
+        <div class="stat"><div class="n">Referência técnica</div><div class="l">em discussões e decisões de arquitetura e tecnologia. Também disseminava contexto sobre o produto entre os times</div></div>
       </div>
     </section>
+
+
+
+
+
+
+
+
+
 
     <section>
       <h2><svg class="i"><use href="#code"/></svg>Competências</h2>
@@ -263,6 +262,90 @@
         <div class="chips"><span class="chip">Agentes de IA</span><span class="chip">Spec-driven dev</span><span class="chip k">Harness engineering</span></div>
       </div>
     </section>
+  </aside>
+</div>
+
+<div class="page p2">
+  <div class="runner"><b>Danilo Sambugaro</b><span>Currículo · 2/2</span></div>
+  <main>
+    <section>
+      <div class="job cont">
+        <div class="proj">
+          <h3>Permissionamento por usuário e papel<small>Node.js · TypeScript · MongoDB</small></h3>
+          <ul class="bullets">
+            <li>Desenvolvi do zero o backend do controle de acesso. O controle define o que cada usuário e cada papel pode fazer, até o <b>nível de campo</b>.</li>
+            <li>Com essa feature, a Tractian passou a atender os <b>primeiros clientes enterprise</b>.</li>
+            <li>Todos os clientes usam perfis de permissão padrão. Os clientes enterprise também criam e editam <b>permissões customizadas</b>.</li>
+            <li>Criei a <b>biblioteca TypeScript</b> que aplica as permissões nos serviços TypeScript.</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <h3>Módulo de manutenção (CMMS)</h3>
+          <ul class="bullets">
+            <li>Ajudei a construir o backend do módulo de manutenção.</li>
+            <li>Na primeira versão, implementei <b>ordens de serviço</b>, <b>solicitações</b>, <b>métricas</b> e <b>planos de manutenção</b>.</li>
+            <li>Os planos criam ordens de serviço preventivas a partir de um calendário ou das leituras das métricas.</li>
+            <li>Depois da primeira versão, continuei no módulo com melhorias e features novas.</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <h3>Migração para Go e PostgreSQL<small>Go · gRPC · REST · PostgreSQL</small></h3>
+          <ul class="bullets">
+            <li>Trabalhei na migração do código legado de <b>TypeScript para Go</b> e dos dados de <b>MongoDB para PostgreSQL</b>.</li>
+            <li>Na etapa mais recente, <b>6 microsserviços</b> passam a ser um monolito em Go. Desenhei as novas interfaces gRPC e REST. Até a minha saída, 3 dos 6 serviços estavam migrados.</li>
+            <li>Em Go, os serviços consomem <b>menos memória</b> e ficaram <b>mais estáveis</b>.</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <h3>Otimização de banco<small>PostgreSQL · SQL</small></h3>
+          <ul class="bullets">
+            <li>Identifiquei e corrigi queries SQL mal formadas e índices mal formados ou desnecessários.</li>
+            <li>O ganho de performance chegou a <b>80%</b>, conforme a query.</li>
+            <li>Antes da correção, a instância do PostgreSQL estava superdimensionada para suportar o uso alto de CPU. Depois da correção, a instância ficou menor e o <b>custo de infraestrutura caiu</b>.</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <h3>Qualidade, padrões e pessoas<small>Testcontainers · GitHub Actions · Datadog</small></h3>
+          <ul class="bullets">
+            <li>Sempre escrevo <b>testes unitários e de integração</b>. Uso <b>Testcontainers</b> para testar migrações e queries no PostgreSQL. Quando o contexto pede, também escrevo testes E2E.</li>
+            <li>Acompanho métricas de qualidade dos testes e do código. O objetivo é manter testes úteis e código limpo.</li>
+            <li>Configurei pipelines de CI/CD no <b>GitHub Actions</b> e traces, métricas e alertas no <b>Datadog</b>. Participei do plantão on-call.</li>
+            <li>Criei o <b>template de repositório</b> para serviços Node.js e TypeScript. O backend usou esse template até Go virar a linguagem principal.</li>
+            <li>Acompanhei a entrada de <b>2 engenheiros novos</b> no time do módulo de Estoque e Compras, com reuniões 1:1 e feedback frequentes.</li>
+            <li>Fui <b>referência técnica</b> no time e participei de discussões e decisões sobre arquitetura e tecnologias.</li>
+            <li>Entrei na Tractian nos primeiros anos da empresa e acumulei um <b>contexto amplo do produto</b>. <b>Disseminava contexto sobre o produto</b> entre os times: as pessoas me procuravam com dúvidas e pedidos de opinião sobre quase todas as partes do produto, principalmente o CMMS.</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <h3>Desenvolvimento com agentes de IA<small>spec-driven · harness engineering</small></h3>
+          <ul class="bullets">
+            <li>Desenvolvo software com agentes de IA para programação.</li>
+            <li>Com <b>spec-driven development</b>, escrevo especificações claras para os agentes.</li>
+            <li>Com <b>harness engineering</b>, preparo o contexto, as ferramentas e as verificações automatizadas que mantêm o resultado correto.</li>
+            <li>Com esse processo, entrego em cerca de <b>1&nbsp;dia</b> o trabalho que levava cerca de <b>1&nbsp;semana</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside>
+    <section>
+      <h2><svg class="i"><use href="#cap"/></svg>Formação</h2>
+      <div class="edu">
+        <div><b>Bacharelado em Ciência da Computação</b><small>UTFPR</small></div>
+        <div><b>Cursos</b><small>Clean Code e Clean Architecture · IA para Devs (Branas)</small></div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
 
 
     <section>
