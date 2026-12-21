@@ -1,3 +1,7 @@
+# Every crawler, search engines and AI crawlers alike, may read the site.
+# /print/ only holds the pages that render the social preview images.
+# A summary for language models is at https://dsambugaro.com/llms.txt
+
 User-agent: *
 Allow: /
 Disallow: /print/

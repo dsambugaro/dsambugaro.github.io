@@ -1,0 +1,46 @@
+# Danilo Sambugaro
+
+> Senior Software Engineer from Brazil, focused on backend. Builds backend systems that keep working as they grow: distributed services, event-driven flows, APIs and services where performance matters. Develops daily with AI coding agents, guided by specs, the right context and automated checks.
+
+## Profile
+
+- Role: Senior Software Engineer, backend focus.
+- Location: Brazil.
+- Professional experience since 2019.
+- Grew with a company from about 30 to more than 800 people, with engineering from 5 to more than 200, and learned what changes when the product and the team grow.
+- Prefers an individual contributor career.
+- Languages: Portuguese (native) and English.
+
+## Skills
+
+- Languages and runtimes: Go, TypeScript, Node.js, SQL. Learns new languages fast, using AI.
+- Architecture: microservices, event-driven architecture, DDD, Clean Architecture, hexagonal architecture (ports and adapters), architecture decision records (ADRs).
+- Messaging and reliability: Kafka, outbox pattern, dead-letter queues, idempotency.
+- APIs: REST, gRPC, GraphQL, Swagger documentation, JWT for service-to-service and integration authentication.
+- Databases: SQL (PostgreSQL) and NoSQL (MongoDB, Redis as a cache).
+- Infrastructure and delivery: Docker, AWS, GitHub Actions, some Kubernetes.
+- Observability: OpenTelemetry, Datadog (APM, traces, p95/p99 latency), Sentry.
+- Testing: unit, integration and end-to-end tests, Testcontainers, TDD where it fits.
+- AI-assisted development: AI coding agents (mainly Claude Code, also Codex), spec-driven development, harness engineering, writing skills and agents for a team, AI-assisted code review.
+- AI engineering: LLMs, context engineering, agents, MCP, RAG.
+- Ways of working: agile methods, written documentation.
+- Earlier: about two years of full-stack work with Java and React, and hardware for building automation (PCB design, board assembly, firmware).
+
+## Selected work
+
+- Built access control from scratch: per-user and per-role permissions down to the field level, which let the product serve its first enterprise customers; wrote the TypeScript library that applies the permissions across services.
+- Helped build the backend of a maintenance management (CMMS) module: work orders, requests, metrics and maintenance plans that create preventive work orders from a calendar or from metric readings.
+- Consolidated TypeScript services into Go.
+- Made database queries up to 80% faster.
+
+## Education
+
+- B.Sc. in Computer Science, UTFPR (Federal University of Technology, Paraná).
+- AI Engineering program, Branas: LLMs, context engineering, agents, MCP, RAG, spec-driven development.
+
+## Links
+
+- [Website (English)](https://dsambugaro.com/)
+- [Website (Portuguese)](https://dsambugaro.com/pt/)
+- [LinkedIn](https://www.linkedin.com/in/dsambugaro/)
+- [GitHub](https://github.com/dsambugaro)
