@@ -79,9 +79,20 @@ for (let s = 0; s < 6 && cur >= 0; s++) {
 </Base>
 
 <style is:global>
+  /* The OG card is always the dark theme. */
+  :root {
+    --og-bg: #1c1f23;
+    --og-bg-2: #272b31;
+    --og-ink: #e6e8eb;
+    --og-ink-2: #b4b9c0;
+    --og-muted: #8a9099;
+    --og-line: #969da6;
+    --og-node: #7d848d;
+    --og-accent: #b5e853;
+  }
   html,
   body {
-    background: #1c1f23;
+    background: var(--og-bg);
   }
 </style>
 <style>
@@ -91,28 +102,28 @@ for (let s = 0; s < 6 && cur >= 0; s++) {
     height: 630px;
     padding: 72px 80px;
     overflow: hidden;
-    background: radial-gradient(ellipse 80% 90% at 78% 40%, #272b31, #1c1f23 70%);
-    color: #e6e8eb;
+    background: radial-gradient(ellipse 80% 90% at 78% 40%, var(--og-bg-2), var(--og-bg) 70%);
+    color: var(--og-ink);
   }
   .net {
     position: absolute;
     inset: 0;
   }
   .net line {
-    stroke: #969da6;
+    stroke: var(--og-line);
   }
   .net circle {
-    fill: #7d848d;
+    fill: var(--og-node);
   }
   .net .route {
     fill: none;
-    stroke: #b5e853;
+    stroke: var(--og-accent);
     stroke-width: 2.5;
     stroke-linejoin: round;
   }
   .net .hot {
-    fill: #1c1f23;
-    stroke: #b5e853;
+    fill: var(--og-bg);
+    stroke: var(--og-accent);
     stroke-width: 2.5;
     fill-opacity: 1;
   }
@@ -121,20 +132,20 @@ for (let s = 0; s < 6 && cur >= 0; s++) {
     font-size: 24px;
     line-height: 1.6;
     white-space: pre;
-    color: #b4b9c0;
+    color: var(--og-ink-2);
   }
   .code .indent {
     padding-left: 2ch;
   }
   .code .k {
-    color: #b5e853;
+    color: var(--og-accent);
   }
   .code b {
-    color: #e6e8eb;
+    color: var(--og-ink);
     font-weight: 600;
   }
   .code .p {
-    color: #7d848d;
+    color: var(--og-node);
   }
   .cursor {
     display: inline-block;
@@ -142,7 +153,7 @@ for (let s = 0; s < 6 && cur >= 0; s++) {
     height: 28px;
     margin-left: 4px;
     vertical-align: -6px;
-    background: #b5e853;
+    background: var(--og-accent);
   }
   .name {
     position: relative;
@@ -153,21 +164,19 @@ for (let s = 0; s < 6 && cur >= 0; s++) {
     letter-spacing: -0.04em;
   }
   .surname {
-    color: #b4b9c0;
+    color: var(--og-ink-2);
   }
   .role {
     position: relative;
     margin-top: 32px;
     font-size: 20px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #b5e853;
+    color: var(--og-accent);
   }
   .tags {
     position: relative;
     margin-top: 12px;
     font-size: 20px;
     white-space: pre;
-    color: #8a9099;
+    color: var(--og-muted);
   }
 </style>

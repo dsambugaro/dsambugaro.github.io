@@ -1,3 +1,8 @@
+/* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: restyle · copy: verbatim
+ * paper: oklch(0.24 0.008 255) · accent: oklch(0.88 0.19 125) · display: Schibsted Grotesk · body: Schibsted Grotesk · hero: kept · nav: kept · footer: kept · signature: kept, the network graph with the portrait at its centre
+ * axes: graphite/grotesk/lime · posture: kept · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the role line kept its mono voice but lost the tracked capitals (67) */
+/* Hallmark · waive 26b · no form control and no aria-disabled on the page · the theme toggle, the language link and the portrait are never disabled */
 /* Graphite gray with one accent colour (lime by default). Light and dark themes.
    Clicking the portrait (easter egg) cycles the accent: lime, cyan, magenta.
    --accent is for text and UI; --accent-graph is the brighter tone used in the graph. */
@@ -54,15 +59,6 @@
   --dur-fast: 120ms;
 }
 
-:root[data-accent='cyan'] {
-  --accent: #0e6f7c;
-  --accent-graph: #0891b2;
-}
-:root[data-accent='magenta'] {
-  --accent: #9d1f93;
-  --accent-graph: #c026d3;
-}
-
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
@@ -84,14 +80,6 @@
     --text-lime: #b5e853;
     --text-cyan: #3fd5e8;
     --text-magenta: #e86ade;
-  }
-  :root[data-accent='cyan']:not([data-theme='light']) {
-    --accent: #3fd5e8;
-    --accent-graph: #3fd5e8;
-  }
-  :root[data-accent='magenta']:not([data-theme='light']) {
-    --accent: #e86ade;
-    --accent-graph: #e35bd8;
   }
 }
 
@@ -116,19 +104,27 @@
   --text-cyan: #3fd5e8;
   --text-magenta: #e86ade;
 }
-:root[data-theme='dark'][data-accent='cyan'] {
-  --accent: #3fd5e8;
-  --accent-graph: #3fd5e8;
+
+/* The clicked-to accents read the current theme's tones, so one block per accent
+   covers light and dark. Kept after the theme blocks so they win on equal specificity. */
+:root[data-accent='cyan'] {
+  --accent: var(--text-cyan);
+  --accent-graph: var(--tone-cyan);
 }
-:root[data-theme='dark'][data-accent='magenta'] {
-  --accent: #e86ade;
-  --accent-graph: #e35bd8;
+:root[data-accent='magenta'] {
+  --accent: var(--text-magenta);
+  --accent-graph: var(--tone-magenta);
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 html {
